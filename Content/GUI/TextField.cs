@@ -126,8 +126,8 @@ namespace StructureHelper.Content.GUI
 				GUIHelper.DrawOutline(spriteBatch, GetDimensions().ToRectangle(), Color.White);
 				HandleText();
 
-				// draw ime panel, note that if there's no composition string then it won't draw anything
-				Main.instance.DrawWindowsIMEPanel(GetDimensions().Position());
+				Rectangle field = GetDimensions().ToRectangle();
+				Main.instance.SetIMEPanelAnchor(new Vector2(field.Left, field.Bottom + 32), 0f);
 			}
 
 			Vector2 pos = GetDimensions().Position() + Vector2.One * 4;

@@ -123,19 +123,20 @@ namespace StructureHelper.Util
 
 		public void Load(Mod mod)
 		{
-			On_Main.CheckMonoliths += DrawQueuedPreview;
+			if (!Main.dedServ)
+				Main.OnPreDraw += DrawQueuedPreview;
 		}
 
 		public void Unload()
 		{
-
+			Main.OnPreDraw -= DrawQueuedPreview;
+			queue.Clear();
 		}
 
 		/// <summary>
 		/// When the opportunity in the rendering cycle arises, render out all of the queued previews
 		/// </summary>
-		/// <param name="orig"></param>
-		private void DrawQueuedPreview(On_Main.orig_CheckMonoliths orig)
+		private void DrawQueuedPreview(GameTime gameTime)
 		{
 			foreach (LegacyStructurePreview queued in queue)
 			{
@@ -143,8 +144,6 @@ namespace StructureHelper.Util
 			}
 
 			queue.Clear();
-
-			orig();
 		}
 	}
 }
